@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const sequelize = require('./db');
@@ -51,7 +52,7 @@ app.use((req, res, next) => {
 
 
 app.use(session({
-    secret: 'saanvi',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 } // 1-day session
