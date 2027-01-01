@@ -437,7 +437,7 @@ app.get('/currency-converter', requireAuth, (req, res) => {
 
 app.post('/currency-converter', async (req, res) => {
     const { fromCurrency, toCurrency, amount } = req.body;
-    const apiKey = '2a3bf2ed3b518f25d842ce6b';
+    const apiKey = process.env.EXCHANGERATE_API_KEY;
     const apiUrl = `https://v6.exchangerate-api.com/v6/${apiKey}/pair/${fromCurrency}/${toCurrency}/${amount}`;
 
     try {
